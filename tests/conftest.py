@@ -56,4 +56,5 @@ def state_dir(tmp_path, monkeypatch):
     monkeypatch.setenv("GNL_STATE_DIR", str(tmp_path))
     monkeypatch.setenv("GNL_NODE", "gpunode01")
     monkeypatch.delenv("GNL_LIFECYCLE_URL", raising=False)
+    monkeypatch.delenv("SLURM_CONF", raising=False)
     return tmp_path

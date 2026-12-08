@@ -1,0 +1,36 @@
+# Single-node lab config. Placeholders (@...@) are filled by scripts/setup_slurm.sh.
+ClusterName=gnl
+SlurmctldHost=@HOST@(127.0.0.1)
+SlurmUser=@USER@
+SlurmdUser=@USER@
+
+AuthType=auth/munge
+AuthInfo=socket=@STATE@/munge/munge.sock
+CredType=cred/munge
+PluginDir=@PLUGINDIR@
+
+StateSaveLocation=@STATE@/slurm/ctld
+SlurmdSpoolDir=@STATE@/slurm/spool
+SlurmctldPidFile=@STATE@/run/slurmctld.pid
+SlurmdPidFile=@STATE@/run/slurmd.pid
+SlurmctldLogFile=@STATE@/log/slurmctld.log
+SlurmdLogFile=@STATE@/log/slurmd.log
+
+# No root, so no cgroups: processes are tracked by process group.
+ProctrackType=proctrack/pgid
+TaskPlugin=task/none
+JobAcctGatherType=jobacct_gather/none
+MpiDefault=none
+MailProg=/bin/true
+
+SchedulerType=sched/backfill
+SelectType=select/cons_tres
+GresTypes=gpu
+ReturnToService=1
+
+HealthCheckProgram=@STATE@/healthcheck.sh
+HealthCheckInterval=30
+HealthCheckNodeState=ANY
+
+NodeName=@NODE@ NodeHostname=@HOST@ NodeAddr=127.0.0.1 @TOPOLOGY@ RealMemory=@MEM@ Gres=gpu:1 State=UNKNOWN
+PartitionName=gpu Nodes=@NODE@ Default=YES MaxTime=00:30:00 State=UP

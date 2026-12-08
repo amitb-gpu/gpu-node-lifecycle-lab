@@ -59,3 +59,26 @@ def test_dirty_health_after_passing_burn_in_stays_drained(tmp_path):
     ok, _, ran, events = gate(tmp_path, slurm, health=DIRTY)
     assert ran and not ok and slurm.calls == []
     assert "resume" not in events
+
+
+def test_resume_that_does_not_take_is_a_failure(tmp_path):
+    class Stuck(FakeSlurm):
+        def resume(self):
+            self.calls.append(("resume", ""))
+            self._state = "down"
+
+    slurm = Stuck(state="drained", reason="gnl: x")
+    ok, why, _, events = gate(tmp_path, slurm)
+    assert not ok and "down" in why and "resume" not in events
+
+
+def test_real_resume_waits_for_the_node_to_settle(monkeypatch):
+    from gnl.slurm import Slurm
+
+    seen = iter(["down", "down", "in_service"])
+    slurm = Slurm("n1")
+    monkeypatch.setattr(slurm, "_scontrol", lambda *a: "")
+    monkeypatch.setattr(slurm, "state", lambda: next(seen))
+    slurm.resume()
+    with pytest.raises(StopIteration):
+        next(seen)

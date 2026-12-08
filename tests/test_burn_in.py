@@ -97,3 +97,16 @@ def test_simulated_fault_fails_on_real_gpu():
     cfg = burn_in.Config(seconds=2, mem_mb=64, matrix_size=1024)
     r = burn_in.run(cfg, sim("ecc_uncorrectable"), baseline_tflops=TINY_BASELINE)
     assert not r.passed and r.phases["memory"] is False
+
+
+def test_one_wrong_matmul_element_fails_the_run(monkeypatch):
+    good = burn_in.reference_problem
+
+    def off_by_one(n, seed):
+        a, b, ref = good(n, seed)
+        ref[3, 5] += 1
+        return a, b, ref
+
+    monkeypatch.setattr(burn_in, "reference_problem", off_by_one)
+    r = run()
+    assert not r.passed and r.phases["matmul"] is False

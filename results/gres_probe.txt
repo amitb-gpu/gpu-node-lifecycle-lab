@@ -1,0 +1,17 @@
+# slurm-wlm 25.11.2 on kernel 6.18.33.2-microsoft-standard-WSL2, 2026-12-08T18:31:26Z
+# /dev entries: /dev/dxg /dev/nvidiactl 
+=== count_only :: NodeName=gpunode01 Name=gpu Count=1
+warning: Ignoring file-less GPU gpu:(null) from final GRES list
+=== no_gres_conf :: -
+Can not stat gres.conf file (<tmp>/no_gres_conf/gres.conf), using slurm.conf data
+warning: Ignoring file-less GPU gpu:(null) from final GRES list
+=== file_nvidia0 :: NodeName=gpunode01 Name=gpu File=/dev/nvidia0
+error: Waiting for gres.conf file /dev/nvidia0
+fatal: can't stat gres.conf file /dev/nvidia0: No such file or directory
+=== autodetect_nvidia :: AutoDetect=nvidia
+error: System GPU detection failed
+warning: Ignoring file-less GPU gpu:(null) from final GRES list
+=== autodetect_nvml :: AutoDetect=nvml
+error: cannot create gpu context for gpu/nvml
+=== file_dxg :: NodeName=gpunode01 Name=gpu File=/dev/dxg Flags=nvidia_gpu_env
+Gres Name=gpu Type=(null) Count=1 Index=0 ID=7696487 File=/dev/dxg Links=(null) Flags=HAS_FILE,ENV_NVML

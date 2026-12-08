@@ -180,6 +180,10 @@ Conditions 1 and 2 are checked before burn-in starts. If all hold:
 `scontrol update NodeName=<node> State=RESUME`, and XIDs older than the burn-in
 start are acknowledged so a repaired fault is not re-detected.
 
+Sending the command is not success. Slurm briefly reports
+`IDLE+NOT_RESPONDING` after `RESUME`, so wait until the node is seen
+`in_service`; if it is not within 30 s, report failure.
+
 ## 9. Events and report
 
 `events.csv` columns:

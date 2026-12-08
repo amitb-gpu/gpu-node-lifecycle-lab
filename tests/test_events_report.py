@@ -71,7 +71,8 @@ def _hammer(path, n):
 
 def test_concurrent_writers(tmp_path):
     path = tmp_path / "e.csv"
-    procs = [multiprocessing.Process(target=_hammer, args=(path, 50)) for _ in range(4)]
+    ctx = multiprocessing.get_context("spawn")
+    procs = [ctx.Process(target=_hammer, args=(path, 50)) for _ in range(4)]
     for p in procs:
         p.start()
     for p in procs:
