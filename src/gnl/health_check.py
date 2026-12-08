@@ -123,9 +123,12 @@ def run_once(snapshot, log, state_dir, slurm, reporter=None, expected_gpus: int 
                 if f"held:{_key(f)}" not in warned:
                     events.record("warn", slurm.state(), f.label, f.simulated, "held")
                     warned.add(f"held:{_key(f)}")
-        elif drains and not handled:
+        elif drains:
+            # Also covers a service that answered but did not drain: if the node
+            # still takes work while we are looking at the fault, drain it here.
             if slurm.state() in OUT_OF_SERVICE:
-                print(f"  node already out of service (reason: {slurm.reason()}); nothing to do")
+                how = "handled by the lifecycle service" if handled else "already out of service"
+                print(f"  node {how} (reason: {slurm.reason()}); nothing to do")
             else:
                 reason = "; ".join(f.label for f in drains)
                 slurm.drain(f"gnl: {reason}")

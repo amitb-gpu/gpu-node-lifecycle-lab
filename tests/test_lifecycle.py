@@ -214,6 +214,26 @@ def test_state_survives_restart(clock, tmp_path):
     assert again.report_fault("n1", "f1", "xid", 79)["duplicate"]
 
 
+def test_every_burn_in_is_fenced_from_the_scheduler(clock):
+    fleet, drivers = make_fleet(clock)
+    in_service(fleet)
+    fleet.report_fault("n1", "f1", "xid", 79)
+    fix(fleet)
+    assert drivers["n1"].calls.count("burn_in") == 2
+    assert drivers["n1"].unfenced_burn_ins == 0 and drivers["n1"].fenced is False
+
+
+@pytest.mark.parametrize("problem,error", [("fence", SideEffectFailed), ("jobs", InvalidTransition)])
+def test_no_burn_in_if_the_node_cannot_be_fenced(clock, problem, error):
+    fleet, _ = make_fleet(clock)
+    fleet.register("n1")
+    driver = fleet.driver("n1")
+    driver.fail, driver.jobs = ({"fence"}, False) if problem == "fence" else (set(), True)
+    with pytest.raises(error):
+        fleet.burn_in("n1")
+    assert "burn_in" not in driver.calls and fleet.node("n1").state is S.NEW
+
+
 # --- mass-event guardrail ---
 
 def many(clock, n=5, limit=2):
@@ -243,11 +263,11 @@ def test_guardrail_is_sticky_until_a_human_rearms(clock):
     fix(fleet, "sim1")  # nothing is out any more
     assert strike(fleet, 3)["held"] is True
     with pytest.raises(GuardrailError):
-        fleet.reset_guardrail("amit")  # held nodes still waiting
-    fleet.approve("sim2", "amit")
-    fleet.approve("sim3", "amit")
-    assert "amit" in fleet.node("sim2").history[-1]["reason"]
-    fleet.reset_guardrail("amit")
+        fleet.reset_guardrail("lab-operator")  # held nodes still waiting
+    fleet.approve("sim2", "lab-operator")
+    fleet.approve("sim3", "lab-operator")
+    assert "lab-operator" in fleet.node("sim2").history[-1]["reason"]
+    fleet.reset_guardrail("lab-operator")
     assert fleet.guardrail() == {"limit": 2, "tripped": False, "held": []}
 
 

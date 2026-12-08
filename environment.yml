@@ -1,0 +1,11 @@
+name: gpu-node-lab
+channels:
+  - conda-forge
+dependencies:
+  - python=3.12
+  - pip
+  - pip:
+      # torch 2.15.0 segfaulted in torch.cuda.is_available() on the WSL2 test machine.
+      - --extra-index-url https://download.pytorch.org/whl/cu130
+      - torch==2.14.1
+      - -e .[phase2,test]

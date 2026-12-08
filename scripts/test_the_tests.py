@@ -33,6 +33,15 @@ MUTATIONS = [
     ("no baseline is treated as a pass", "burn_in.py",
      'result.fail("throughput", "no baseline; run: python -m gnl.burn_in --calibrate")', "pass",
      "test_burn_in.py"),
+    ("state machine lets a node skip burn-in", "lifecycle.py",
+     "(S.DRAINING, S.REPAIR), (S.REPAIR, S.BURN_IN),",
+     "(S.DRAINING, S.REPAIR), (S.REPAIR, S.IN_SERVICE), (S.REPAIR, S.BURN_IN),", "test_lifecycle.py"),
+    ("guardrail lets one extra node through", "lifecycle.py",
+     "out + 1 > self.max_out", "out > self.max_out", "test_lifecycle.py"),
+    ("a retried fault report counts again", "lifecycle.py",
+     'if any(f["fault_id"] == fault_id for f in node.faults):', "if False:", "test_lifecycle.py"),
+    ("repeat offenders are never retired", "lifecycle.py",
+     "return len(incidents) >= RETIRE_AFTER", "return False", "test_lifecycle.py"),
 ]
 
 

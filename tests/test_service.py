@@ -65,6 +65,6 @@ def test_guardrail_endpoints(api):
     assert fault(client, "sim0", "a").json()["held"] is False
     assert fault(client, "sim1", "b").json()["held"] is True
     assert client.get("/guardrail").json()["tripped"] is True
-    assert client.post("/guardrail/reset", json={"operator": "amit"}).status_code == 409
-    assert client.post("/guardrail/approve/sim1", json={"operator": "amit"}).json()["state"] == "DRAINING"
-    assert client.post("/guardrail/reset", json={"operator": "amit"}).json()["tripped"] is False
+    assert client.post("/guardrail/reset", json={"operator": "lab-operator"}).status_code == 409
+    assert client.post("/guardrail/approve/sim1", json={"operator": "lab-operator"}).json()["state"] == "DRAINING"
+    assert client.post("/guardrail/reset", json={"operator": "lab-operator"}).json()["tripped"] is False

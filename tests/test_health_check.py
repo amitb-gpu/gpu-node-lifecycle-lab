@@ -132,9 +132,21 @@ def test_records_state_change_made_by_slurm(state_dir):
 
 def test_reports_to_service_instead_of_draining(state_dir, slurm):
     seen = []
+
+    def service(f, fid):
+        seen.append((f.fault, fid))
+        slurm.drain("gnl: drained by the service")
+        return {"held": False}
+
     faults.inject(state_dir / "faults.json", "xid", 79)
-    run(state_dir, slurm, reporter=lambda f, fid: seen.append((f.fault, fid)) or {"held": False})
-    assert slurm.calls == [] and seen[0][0] == "xid"
+    run(state_dir, slurm, reporter=service)
+    assert slurm.calls == [("drain", "gnl: drained by the service")] and seen[0][0] == "xid"
+
+
+def test_drains_if_the_service_did_not_and_the_node_still_takes_work(state_dir, slurm):
+    faults.inject(state_dir / "faults.json", "xid", 79)
+    run(state_dir, slurm, reporter=lambda f, fid: {"held": False, "duplicate": True})
+    assert [c[0] for c in slurm.calls] == ["drain"]
 
 
 def test_same_occurrence_keeps_same_fault_id(state_dir, slurm):

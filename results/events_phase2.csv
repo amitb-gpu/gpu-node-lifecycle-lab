@@ -1,0 +1,11 @@
+timestamp_utc,node,event,fault,simulated,action,node_state,time_in_prev_state_s
+2026-12-08T19:05:23.002+00:00,gpunode01,state_change,,false,,drained,
+2026-12-08T19:05:23.010+00:00,gpunode01,burn_in_start,,false,,drained,
+2026-12-08T19:05:44.649+00:00,gpunode01,burn_in_pass,,false,,drained,
+2026-12-08T19:05:45.173+00:00,gpunode01,resume,,false,resume,in_service,22.2
+2026-12-08T19:05:45.219+00:00,gpunode01,inject,SIMULATED xid=79 (GPU has fallen off the bus),true,,in_service,
+2026-12-08T19:05:58.098+00:00,gpunode01,drain,SIMULATED xid=79 (GPU has fallen off the bus),true,drain,drained,12.9
+2026-12-08T19:06:06.484+00:00,gpunode01,clear,SIMULATED xid=79 (GPU has fallen off the bus),true,,drained,
+2026-12-08T19:06:06.504+00:00,gpunode01,burn_in_start,,false,,drained,
+2026-12-08T19:06:28.230+00:00,gpunode01,burn_in_pass,,false,,drained,
+2026-12-08T19:06:29.259+00:00,gpunode01,resume,,false,resume,in_service,31.2

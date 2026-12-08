@@ -1,0 +1,89 @@
+
+=== [19:05:22] 0. Lab reset; emulated BMC and lifecycle service started
+health check now reports to http://127.0.0.1:8099
+
+=== [19:05:22] 1. Enroll the real node: NEW -> BURN_IN (real GPU) -> HEALTHY -> IN_SERVICE
+NEW
+burn-in passed: 52339 exact matmuls, 63.53 TFLOP/s
+Slurm keeps the node fenced until activation:
+$ sinfo -N -o %N %T %E
+NODELIST STATE REASON
+gpunode01 drained gnl: burn-in
+IN_SERVICE
+
+=== [19:05:45] 2. What the emulated BMC says over Redfish
+{'Id': '11111111-2222-3333-4444-555555555555', 'Name': 'gpunode01-emulated-bmc', 'PowerState': 'On'}
+
+=== [19:05:45] 3. Inject SIMULATED XID 79; Slurm's health check reports it to the service
+$ py -m gnl.inject inject xid --code 79
+inject: SIMULATED xid=79 (GPU has fallen off the bus)
+lifecycle state: DRAINING
+$ sinfo -N -o %N %T %E
+NODELIST STATE REASON
+gpunode01 drained gnl: SIMULATED xid=79 (GPU has fallen off the bus)
+
+=== [19:05:58] 4. Repair: power-cycle through the Redfish API
+REPAIR {'name': 'gpunode01-emulated-bmc', 'observed': ['Off', 'On'], 'seconds': 8.1}
+The power cycle does not fix a simulated fault; the script clears it:
+$ py -m gnl.inject clear --all
+clear: SIMULATED xid=79 (GPU has fallen off the bus)
+
+=== [19:06:06] 5. Burn-in, then return to service
+burn-in passed: 52653 exact matmuls, 63.65 TFLOP/s
+IN_SERVICE
+$ sinfo -N -o %N %T %G
+NODELIST STATE GRES
+gpunode01 idle gpu:1
+device=NVIDIA GeForce RTX 5090 CUDA_VISIBLE_DEVICES=0
+ok: 233 matmuls in 5.0s, finite=True
+
+=== [19:06:37] 6. Retrying is safe, skipping steps is not
+activate again -> IN_SERVICE
+repair a healthy node -> HTTP 409
+
+=== [19:06:37] 7. Guardrail on a SIMULATED inventory (state machine only, no hardware), limit N=2
+SIMULATED XID 79 on sim-node-01 -> {"action":"drain","state":"DRAINING","held":false,"duplicate":false}
+SIMULATED XID 79 on sim-node-02 -> {"action":"drain","state":"DRAINING","held":false,"duplicate":false}
+SIMULATED XID 79 on sim-node-03 -> {"action":"drain","state":"IN_SERVICE","held":true,"duplicate":false}
+SIMULATED XID 79 on sim-node-04 -> {"action":"drain","state":"IN_SERVICE","held":true,"duplicate":false}
+guardrail: {"limit":2,"tripped":true,"held":["sim-node-03","sim-node-04"]}
+re-arm while nodes are held -> HTTP 409
+human approves sim-node-03 -> DRAINING
+human approves sim-node-04 -> DRAINING
+guardrail after re-arm: {"limit":2,"tripped":false,"held":[]}
+
+=== [19:06:37] 8. Repeat offender (SIMULATED node): third incident in 30 days retires it
+incident 1 -> after repair: REPAIR
+incident 2 -> after repair: REPAIR
+incident 3 -> after repair: RETIRED
+
+=== [19:06:37] 9. Full history of the real node
+19:05:23        NEW -> BURN_IN    burn-in started
+19:05:44    BURN_IN -> HEALTHY    burn-in passed: 52339 exact matmuls, 63.53 TFLOP/s
+19:05:45    HEALTHY -> IN_SERVICE returned to service
+19:05:58 IN_SERVICE -> DRAINING   SIMULATED xid=79 (GPU has fallen off the bus)
+19:05:58   DRAINING -> REPAIR     drained, starting repair
+19:06:06     REPAIR -> BURN_IN    burn-in started
+19:06:28    BURN_IN -> HEALTHY    burn-in passed: 52653 exact matmuls, 63.65 TFLOP/s
+19:06:29    HEALTHY -> IN_SERVICE returned to service
+
+=== [19:06:37] 10. Event timeline
+time (UTC)    node        event          state        in prev  fault
+19:05:23.002  gpunode01   state_change   drained               
+19:05:23.010  gpunode01   burn_in_start  drained               
+19:05:44.649  gpunode01   burn_in_pass   drained               
+19:05:45.173  gpunode01   resume         in_service     22.2s  
+19:05:45.219  gpunode01   inject         in_service            SIMULATED xid=79 (GPU has fallen off the bus)
+19:05:58.098  gpunode01   drain          drained        12.9s  SIMULATED xid=79 (GPU has fallen off the bus)
+19:06:06.484  gpunode01   clear          drained               SIMULATED xid=79 (GPU has fallen off the bus)
+19:06:06.504  gpunode01   burn_in_start  drained               
+19:06:28.230  gpunode01   burn_in_pass   drained               
+19:06:29.259  gpunode01   resume         in_service     31.2s  
+
+incident 1: SIMULATED xid=79 (GPU has fallen off the bus) | detection latency 12.9 s | detection to back in service 31.2 s
+closed incidents: 1
+mean detection latency: 12.9 s
+mean detection to back in service: 31.2 s
+open incidents: 0
+
+PHASE 2 DEMO PASSED

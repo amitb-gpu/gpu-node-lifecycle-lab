@@ -1,0 +1,98 @@
+
+=== [19:00:29] 0. Reset: no faults, node in service
+calibrating burn-in baseline (first run only)
+burn-in PASSED in 60.7s: device=pass xid=pass memory=pass matmul=pass temperature=pass throughput=pass
+  154983 exact matmuls, 63.41 TFLOP/s median, max temp 74 C, 10.0 GiB verified
+baseline recorded: 63.41 TFLOP/s
+slurm-wlm 25.11.2, NVIDIA GeForce RTX 5090, 621.01, kernel 6.18.33.2-microsoft-standard-WSL2
+
+=== [19:01:31] 1. Healthy node. Slurm runs the health check itself every 30 s
+2026-12-08T19:01:58Z health: gpu_visible=ok temperature=ok ecc=unsupported retired_pages=unsupported row_remap=unsupported kernel_log=blind
+$ sinfo -N -o %N %T %G %E
+NODELIST STATE GRES REASON
+gpunode01 idle gpu:1 none
+
+=== [19:01:58] 2. A GPU job runs normally
+submitted job 1
+device=NVIDIA GeForce RTX 5090 CUDA_VISIBLE_DEVICES=0
+ok: 233 matmuls in 5.0s, finite=True
+
+=== [19:02:05] 3. A longer job is running when the fault hits
+submitted job 2
+$ squeue -o %i %j %T %r
+JOBID NAME STATE REASON
+2 gpu-test RUNNING None
+
+=== [19:02:06] 4. Inject SIMULATED XID 79 (nothing is wrong with the hardware)
+$ py -m gnl.inject inject xid --code 79
+inject: SIMULATED xid=79 (GPU has fallen off the bus)
+waiting for Slurm's health check to notice...
+$ sinfo -N -o %N %T %E
+NODELIST STATE REASON
+gpunode01 draining gnl: SIMULATED xid=79 (GPU has fallen off the bus)
+The running job is NOT killed:
+$ squeue -o %i %j %T %r
+JOBID NAME STATE REASON
+2 gpu-test RUNNING None
+
+=== [19:02:29] 5. New work is refused while the node drains
+submitted job 3
+$ squeue -o %i %j %T %r
+JOBID NAME STATE REASON
+3 gpu-test PENDING Nodes required for job are DOWN, DRAINED or reserved for jobs in higher priority partitions
+2 gpu-test RUNNING None
+
+=== [19:02:32] 6. The running job finishes; the node becomes drained
+device=NVIDIA GeForce RTX 5090 CUDA_VISIBLE_DEVICES=0
+ok: 2876 matmuls in 60.0s, finite=True
+$ sinfo -N -o %N %T %E
+NODELIST STATE REASON
+gpunode01 drained gnl: SIMULATED xid=79 (GPU has fallen off the bus)
+
+=== [19:03:28] 7. Try to return to service BEFORE repairing: must be refused
+$ py -m gnl.burn_in --resume --seconds 10 --mem-mb 512
+burn-in FAILED in 10.7s: device=pass xid=FAIL memory=pass matmul=pass temperature=pass throughput=pass
+  26026 exact matmuls, 63.68 TFLOP/s median, max temp 59 C, 2.5 GiB verified
+  FAIL xid: SIMULATED xid=79 (GPU has fallen off the bus) reported during burn-in
+NOT RESUMED: burn-in failed: xid: SIMULATED xid=79 (GPU has fallen off the bus) reported during burn-in
+
+=== [19:03:40] 8. 'Repair' (clear the simulated fault). Clearing alone does not resume
+$ py -m gnl.inject clear --all
+clear: SIMULATED xid=79 (GPU has fallen off the bus)
+$ sinfo -N -o %N %T %E
+NODELIST STATE REASON
+gpunode01 drained gnl: SIMULATED xid=79 (GPU has fallen off the bus)
+
+=== [19:04:12] 9. Burn-in, then resume
+$ py -m gnl.burn_in --resume
+burn-in PASSED in 60.7s: device=pass xid=pass memory=pass matmul=pass temperature=pass throughput=pass
+  156170 exact matmuls, 63.44 TFLOP/s median, max temp 72 C, 10.0 GiB verified
+RESUMED: burn-in passed and health is clean
+$ sinfo -N -o %N %T %G
+NODELIST STATE GRES
+gpunode01 idle gpu:1
+
+=== [19:05:14] 10. The waiting job now runs
+device=NVIDIA GeForce RTX 5090 CUDA_VISIBLE_DEVICES=0
+ok: 233 matmuls in 5.0s, finite=True
+
+=== [19:05:22] 11. Timeline
+time (UTC)    node        event          state        in prev  fault
+19:01:58.079  gpunode01   state_change   in_service            
+19:02:06.861  gpunode01   inject         in_service            SIMULATED xid=79 (GPU has fallen off the bus)
+19:02:28.090  gpunode01   drain          draining       30.0s  SIMULATED xid=79 (GPU has fallen off the bus)
+19:03:28.088  gpunode01   state_change   drained        60.0s  
+19:03:28.514  gpunode01   burn_in_start  drained               
+19:03:39.883  gpunode01   burn_in_fail   drained               xid: SIMULATED xid=79 (GPU has fallen off the bus) reported during burn-in
+19:03:40.151  gpunode01   clear          drained               SIMULATED xid=79 (GPU has fallen off the bus)
+19:04:12.208  gpunode01   burn_in_start  drained               
+19:05:13.601  gpunode01   burn_in_pass   drained               
+19:05:14.133  gpunode01   resume         in_service    106.0s  
+
+incident 1: SIMULATED xid=79 (GPU has fallen off the bus) | detection latency 21.2 s | detection to back in service 166.0 s
+closed incidents: 1
+mean detection latency: 21.2 s
+mean detection to back in service: 166.0 s
+open incidents: 0
+
+DEMO PASSED

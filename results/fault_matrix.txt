@@ -1,0 +1,11 @@
+burn-in 5 s, 512 MiB, baseline 63.41 TFLOP/s
+injected (SIMULATED)     health action  burn-in  TFLOP/s  failed phase
+none (healthy)           none           pass       63.91  -
+xid 79                   drain          FAIL       63.67  xid
+xid 48                   drain          FAIL       63.46  memory
+xid 63                   warn           pass       63.90  -
+xid 13                   ignore         pass       63.63  -
+ecc_uncorrectable        drain          FAIL       63.39  memory
+gpu_missing              drain          FAIL           -  device
+over_temp                drain          FAIL           -  temperature
+slow_gpu                 drain          FAIL       14.51  throughput

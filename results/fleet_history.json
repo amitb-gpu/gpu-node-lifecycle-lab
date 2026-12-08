@@ -1,0 +1,514 @@
+{
+  "tripped": false,
+  "nodes": [
+    {
+      "node_id": "gpunode01",
+      "simulated": false,
+      "state": "IN_SERVICE",
+      "history": [
+        {
+          "from": "NEW",
+          "to": "BURN_IN",
+          "at": "2026-12-08T19:05:23.007422+00:00",
+          "reason": "burn-in started"
+        },
+        {
+          "from": "BURN_IN",
+          "to": "HEALTHY",
+          "at": "2026-12-08T19:05:44.649217+00:00",
+          "reason": "burn-in passed: 52339 exact matmuls, 63.53 TFLOP/s"
+        },
+        {
+          "from": "HEALTHY",
+          "to": "IN_SERVICE",
+          "at": "2026-12-08T19:05:45.173677+00:00",
+          "reason": "returned to service"
+        },
+        {
+          "from": "IN_SERVICE",
+          "to": "DRAINING",
+          "at": "2026-12-08T19:05:58.098602+00:00",
+          "reason": "SIMULATED xid=79 (GPU has fallen off the bus)"
+        },
+        {
+          "from": "DRAINING",
+          "to": "REPAIR",
+          "at": "2026-12-08T19:05:58.326721+00:00",
+          "reason": "drained, starting repair"
+        },
+        {
+          "from": "REPAIR",
+          "to": "BURN_IN",
+          "at": "2026-12-08T19:06:06.501854+00:00",
+          "reason": "burn-in started"
+        },
+        {
+          "from": "BURN_IN",
+          "to": "HEALTHY",
+          "at": "2026-12-08T19:06:28.230387+00:00",
+          "reason": "burn-in passed: 52653 exact matmuls, 63.65 TFLOP/s"
+        },
+        {
+          "from": "HEALTHY",
+          "to": "IN_SERVICE",
+          "at": "2026-12-08T19:06:29.260045+00:00",
+          "reason": "returned to service"
+        }
+      ],
+      "faults": [
+        {
+          "fault_id": "gpunode01:xid:79:2026-12-08T19:05:45.216683+00:00",
+          "label": "SIMULATED xid=79 (GPU has fallen off the bus)",
+          "action": "drain",
+          "at": "2026-12-08T19:05:58.090700+00:00"
+        }
+      ],
+      "held": false,
+      "out_for_fault": false,
+      "repaired": true,
+      "last_repair": {
+        "name": "gpunode01-emulated-bmc",
+        "observed": [
+          "Off",
+          "On"
+        ],
+        "seconds": 8.1
+      }
+    },
+    {
+      "node_id": "sim-node-01",
+      "simulated": true,
+      "state": "IN_SERVICE",
+      "history": [
+        {
+          "from": "NEW",
+          "to": "BURN_IN",
+          "at": "2026-12-08T19:06:37.401946+00:00",
+          "reason": "burn-in started"
+        },
+        {
+          "from": "BURN_IN",
+          "to": "HEALTHY",
+          "at": "2026-12-08T19:06:37.402112+00:00",
+          "reason": "SIMULATED node: no hardware to test"
+        },
+        {
+          "from": "HEALTHY",
+          "to": "IN_SERVICE",
+          "at": "2026-12-08T19:06:37.405774+00:00",
+          "reason": "returned to service"
+        },
+        {
+          "from": "IN_SERVICE",
+          "to": "DRAINING",
+          "at": "2026-12-08T19:06:37.454844+00:00",
+          "reason": "SIMULATED xid=79 (GPU has fallen off the bus)"
+        },
+        {
+          "from": "DRAINING",
+          "to": "REPAIR",
+          "at": "2026-12-08T19:06:37.519716+00:00",
+          "reason": "drained, starting repair"
+        },
+        {
+          "from": "REPAIR",
+          "to": "BURN_IN",
+          "at": "2026-12-08T19:06:37.524270+00:00",
+          "reason": "burn-in started"
+        },
+        {
+          "from": "BURN_IN",
+          "to": "HEALTHY",
+          "at": "2026-12-08T19:06:37.524564+00:00",
+          "reason": "SIMULATED node: no hardware to test"
+        },
+        {
+          "from": "HEALTHY",
+          "to": "IN_SERVICE",
+          "at": "2026-12-08T19:06:37.528454+00:00",
+          "reason": "returned to service"
+        }
+      ],
+      "faults": [
+        {
+          "fault_id": "mass-1",
+          "label": "SIMULATED xid=79 (GPU has fallen off the bus)",
+          "action": "drain",
+          "at": "2026-12-08T19:06:37.454829+00:00"
+        }
+      ],
+      "held": false,
+      "out_for_fault": false,
+      "repaired": true,
+      "last_repair": {
+        "simulated": true
+      }
+    },
+    {
+      "node_id": "sim-node-02",
+      "simulated": true,
+      "state": "IN_SERVICE",
+      "history": [
+        {
+          "from": "NEW",
+          "to": "BURN_IN",
+          "at": "2026-12-08T19:06:37.413522+00:00",
+          "reason": "burn-in started"
+        },
+        {
+          "from": "BURN_IN",
+          "to": "HEALTHY",
+          "at": "2026-12-08T19:06:37.413691+00:00",
+          "reason": "SIMULATED node: no hardware to test"
+        },
+        {
+          "from": "HEALTHY",
+          "to": "IN_SERVICE",
+          "at": "2026-12-08T19:06:37.417164+00:00",
+          "reason": "returned to service"
+        },
+        {
+          "from": "IN_SERVICE",
+          "to": "DRAINING",
+          "at": "2026-12-08T19:06:37.458971+00:00",
+          "reason": "SIMULATED xid=79 (GPU has fallen off the bus)"
+        },
+        {
+          "from": "DRAINING",
+          "to": "REPAIR",
+          "at": "2026-12-08T19:06:37.532272+00:00",
+          "reason": "drained, starting repair"
+        },
+        {
+          "from": "REPAIR",
+          "to": "BURN_IN",
+          "at": "2026-12-08T19:06:37.536474+00:00",
+          "reason": "burn-in started"
+        },
+        {
+          "from": "BURN_IN",
+          "to": "HEALTHY",
+          "at": "2026-12-08T19:06:37.536776+00:00",
+          "reason": "SIMULATED node: no hardware to test"
+        },
+        {
+          "from": "HEALTHY",
+          "to": "IN_SERVICE",
+          "at": "2026-12-08T19:06:37.540407+00:00",
+          "reason": "returned to service"
+        }
+      ],
+      "faults": [
+        {
+          "fault_id": "mass-2",
+          "label": "SIMULATED xid=79 (GPU has fallen off the bus)",
+          "action": "drain",
+          "at": "2026-12-08T19:06:37.458956+00:00"
+        }
+      ],
+      "held": false,
+      "out_for_fault": false,
+      "repaired": true,
+      "last_repair": {
+        "simulated": true
+      }
+    },
+    {
+      "node_id": "sim-node-03",
+      "simulated": true,
+      "state": "IN_SERVICE",
+      "history": [
+        {
+          "from": "NEW",
+          "to": "BURN_IN",
+          "at": "2026-12-08T19:06:37.424707+00:00",
+          "reason": "burn-in started"
+        },
+        {
+          "from": "BURN_IN",
+          "to": "HEALTHY",
+          "at": "2026-12-08T19:06:37.424884+00:00",
+          "reason": "SIMULATED node: no hardware to test"
+        },
+        {
+          "from": "HEALTHY",
+          "to": "IN_SERVICE",
+          "at": "2026-12-08T19:06:37.428282+00:00",
+          "reason": "returned to service"
+        },
+        {
+          "from": "IN_SERVICE",
+          "to": "DRAINING",
+          "at": "2026-12-08T19:06:37.479178+00:00",
+          "reason": "approved by lab-operator: SIMULATED xid=79 (GPU has fallen off the bus)"
+        },
+        {
+          "from": "DRAINING",
+          "to": "REPAIR",
+          "at": "2026-12-08T19:06:37.544156+00:00",
+          "reason": "drained, starting repair"
+        },
+        {
+          "from": "REPAIR",
+          "to": "BURN_IN",
+          "at": "2026-12-08T19:06:37.548459+00:00",
+          "reason": "burn-in started"
+        },
+        {
+          "from": "BURN_IN",
+          "to": "HEALTHY",
+          "at": "2026-12-08T19:06:37.548732+00:00",
+          "reason": "SIMULATED node: no hardware to test"
+        },
+        {
+          "from": "HEALTHY",
+          "to": "IN_SERVICE",
+          "at": "2026-12-08T19:06:37.552646+00:00",
+          "reason": "returned to service"
+        }
+      ],
+      "faults": [
+        {
+          "fault_id": "mass-3",
+          "label": "SIMULATED xid=79 (GPU has fallen off the bus)",
+          "action": "drain",
+          "at": "2026-12-08T19:06:37.462880+00:00"
+        }
+      ],
+      "held": false,
+      "out_for_fault": false,
+      "repaired": true,
+      "last_repair": {
+        "simulated": true
+      }
+    },
+    {
+      "node_id": "sim-node-04",
+      "simulated": true,
+      "state": "IN_SERVICE",
+      "history": [
+        {
+          "from": "NEW",
+          "to": "BURN_IN",
+          "at": "2026-12-08T19:06:37.435708+00:00",
+          "reason": "burn-in started"
+        },
+        {
+          "from": "BURN_IN",
+          "to": "HEALTHY",
+          "at": "2026-12-08T19:06:37.435926+00:00",
+          "reason": "SIMULATED node: no hardware to test"
+        },
+        {
+          "from": "HEALTHY",
+          "to": "IN_SERVICE",
+          "at": "2026-12-08T19:06:37.439959+00:00",
+          "reason": "returned to service"
+        },
+        {
+          "from": "IN_SERVICE",
+          "to": "DRAINING",
+          "at": "2026-12-08T19:06:37.491136+00:00",
+          "reason": "approved by lab-operator: SIMULATED xid=79 (GPU has fallen off the bus)"
+        },
+        {
+          "from": "DRAINING",
+          "to": "REPAIR",
+          "at": "2026-12-08T19:06:37.556367+00:00",
+          "reason": "drained, starting repair"
+        },
+        {
+          "from": "REPAIR",
+          "to": "BURN_IN",
+          "at": "2026-12-08T19:06:37.560615+00:00",
+          "reason": "burn-in started"
+        },
+        {
+          "from": "BURN_IN",
+          "to": "HEALTHY",
+          "at": "2026-12-08T19:06:37.560888+00:00",
+          "reason": "SIMULATED node: no hardware to test"
+        },
+        {
+          "from": "HEALTHY",
+          "to": "IN_SERVICE",
+          "at": "2026-12-08T19:06:37.564564+00:00",
+          "reason": "returned to service"
+        }
+      ],
+      "faults": [
+        {
+          "fault_id": "mass-4",
+          "label": "SIMULATED xid=79 (GPU has fallen off the bus)",
+          "action": "drain",
+          "at": "2026-12-08T19:06:37.466833+00:00"
+        }
+      ],
+      "held": false,
+      "out_for_fault": false,
+      "repaired": true,
+      "last_repair": {
+        "simulated": true
+      }
+    },
+    {
+      "node_id": "sim-node-05",
+      "simulated": true,
+      "state": "IN_SERVICE",
+      "history": [
+        {
+          "from": "NEW",
+          "to": "BURN_IN",
+          "at": "2026-12-08T19:06:37.447330+00:00",
+          "reason": "burn-in started"
+        },
+        {
+          "from": "BURN_IN",
+          "to": "HEALTHY",
+          "at": "2026-12-08T19:06:37.447535+00:00",
+          "reason": "SIMULATED node: no hardware to test"
+        },
+        {
+          "from": "HEALTHY",
+          "to": "IN_SERVICE",
+          "at": "2026-12-08T19:06:37.451137+00:00",
+          "reason": "returned to service"
+        }
+      ],
+      "faults": [],
+      "held": false,
+      "out_for_fault": false,
+      "repaired": false,
+      "last_repair": {}
+    },
+    {
+      "node_id": "sim-flaky",
+      "simulated": true,
+      "state": "RETIRED",
+      "history": [
+        {
+          "from": "NEW",
+          "to": "BURN_IN",
+          "at": "2026-12-08T19:06:37.511674+00:00",
+          "reason": "burn-in started"
+        },
+        {
+          "from": "BURN_IN",
+          "to": "HEALTHY",
+          "at": "2026-12-08T19:06:37.511918+00:00",
+          "reason": "SIMULATED node: no hardware to test"
+        },
+        {
+          "from": "HEALTHY",
+          "to": "IN_SERVICE",
+          "at": "2026-12-08T19:06:37.515758+00:00",
+          "reason": "returned to service"
+        },
+        {
+          "from": "IN_SERVICE",
+          "to": "DRAINING",
+          "at": "2026-12-08T19:06:37.568284+00:00",
+          "reason": "SIMULATED xid=48 (double-bit ECC error)"
+        },
+        {
+          "from": "DRAINING",
+          "to": "REPAIR",
+          "at": "2026-12-08T19:06:37.572569+00:00",
+          "reason": "drained, starting repair"
+        },
+        {
+          "from": "REPAIR",
+          "to": "BURN_IN",
+          "at": "2026-12-08T19:06:37.588299+00:00",
+          "reason": "burn-in started"
+        },
+        {
+          "from": "BURN_IN",
+          "to": "HEALTHY",
+          "at": "2026-12-08T19:06:37.588698+00:00",
+          "reason": "SIMULATED node: no hardware to test"
+        },
+        {
+          "from": "HEALTHY",
+          "to": "IN_SERVICE",
+          "at": "2026-12-08T19:06:37.592964+00:00",
+          "reason": "returned to service"
+        },
+        {
+          "from": "IN_SERVICE",
+          "to": "DRAINING",
+          "at": "2026-12-08T19:06:37.596988+00:00",
+          "reason": "SIMULATED xid=48 (double-bit ECC error)"
+        },
+        {
+          "from": "DRAINING",
+          "to": "REPAIR",
+          "at": "2026-12-08T19:06:37.601294+00:00",
+          "reason": "drained, starting repair"
+        },
+        {
+          "from": "REPAIR",
+          "to": "BURN_IN",
+          "at": "2026-12-08T19:06:37.616932+00:00",
+          "reason": "burn-in started"
+        },
+        {
+          "from": "BURN_IN",
+          "to": "HEALTHY",
+          "at": "2026-12-08T19:06:37.617319+00:00",
+          "reason": "SIMULATED node: no hardware to test"
+        },
+        {
+          "from": "HEALTHY",
+          "to": "IN_SERVICE",
+          "at": "2026-12-08T19:06:37.621453+00:00",
+          "reason": "returned to service"
+        },
+        {
+          "from": "IN_SERVICE",
+          "to": "DRAINING",
+          "at": "2026-12-08T19:06:37.625456+00:00",
+          "reason": "SIMULATED xid=48 (double-bit ECC error)"
+        },
+        {
+          "from": "DRAINING",
+          "to": "REPAIR",
+          "at": "2026-12-08T19:06:37.629697+00:00",
+          "reason": "drained, starting repair"
+        },
+        {
+          "from": "REPAIR",
+          "to": "RETIRED",
+          "at": "2026-12-08T19:06:37.630038+00:00",
+          "reason": "3 incidents in 30 days"
+        }
+      ],
+      "faults": [
+        {
+          "fault_id": "flaky-1",
+          "label": "SIMULATED xid=48 (double-bit ECC error)",
+          "action": "drain",
+          "at": "2026-12-08T19:06:37.568270+00:00"
+        },
+        {
+          "fault_id": "flaky-2",
+          "label": "SIMULATED xid=48 (double-bit ECC error)",
+          "action": "drain",
+          "at": "2026-12-08T19:06:37.596976+00:00"
+        },
+        {
+          "fault_id": "flaky-3",
+          "label": "SIMULATED xid=48 (double-bit ECC error)",
+          "action": "drain",
+          "at": "2026-12-08T19:06:37.625441+00:00"
+        }
+      ],
+      "held": false,
+      "out_for_fault": true,
+      "repaired": false,
+      "last_repair": {
+        "simulated": true
+      }
+    }
+  ]
+}

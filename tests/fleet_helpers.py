@@ -4,6 +4,12 @@ from gnl.lifecycle import Fleet, State
 class FakeDriver:
     def __init__(self):
         self.calls, self.fail, self.jobs, self.burn_ok = [], set(), False, True
+        self.fenced, self.unfenced_burn_ins = False, 0
+
+    def fence(self):
+        if "fence" in self.fail:
+            raise RuntimeError("fence failed")
+        self.fenced = True
 
     def _do(self, name):
         if name in self.fail:
@@ -15,6 +21,7 @@ class FakeDriver:
 
     def resume(self):
         self._do("resume")
+        self.fenced = False
 
     def jobs_running(self):
         return self.jobs
@@ -25,6 +32,7 @@ class FakeDriver:
 
     def burn_in(self):
         self._do("burn_in")
+        self.unfenced_burn_ins += not self.fenced
         return self.burn_ok, "ok" if self.burn_ok else "memory: mismatch"
 
 

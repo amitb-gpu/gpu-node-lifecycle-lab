@@ -1,0 +1,13 @@
+2026-12-08T19:01:58Z health: gpu_visible=ok temperature=ok ecc=unsupported retired_pages=unsupported row_remap=unsupported kernel_log=blind
+2026-12-08T19:02:28Z health: gpu_visible=ok temperature=ok ecc=unsupported retired_pages=unsupported row_remap=unsupported kernel_log=blind
+  drain  SIMULATED xid=79 (GPU has fallen off the bus)
+  drained: gnl: SIMULATED xid=79 (GPU has fallen off the bus)
+2026-12-08T19:02:58Z health: gpu_visible=ok temperature=ok ecc=unsupported retired_pages=unsupported row_remap=unsupported kernel_log=blind
+  drain  SIMULATED xid=79 (GPU has fallen off the bus)
+  node already out of service (reason: gnl: SIMULATED xid=79 (GPU has fallen off the bus)); nothing to do
+2026-12-08T19:03:28Z health: gpu_visible=ok temperature=ok ecc=unsupported retired_pages=unsupported row_remap=unsupported kernel_log=blind
+  drain  SIMULATED xid=79 (GPU has fallen off the bus)
+  node already out of service (reason: gnl: SIMULATED xid=79 (GPU has fallen off the bus)); nothing to do
+2026-12-08T19:03:58Z health: gpu_visible=ok temperature=ok ecc=unsupported retired_pages=unsupported row_remap=unsupported kernel_log=blind
+2026-12-08T19:04:29Z health: gpu_visible=ok temperature=ok ecc=unsupported retired_pages=unsupported row_remap=unsupported kernel_log=blind
+2026-12-08T19:04:58Z health: gpu_visible=ok temperature=ok ecc=unsupported retired_pages=unsupported row_remap=unsupported kernel_log=blind

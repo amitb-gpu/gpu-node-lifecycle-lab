@@ -253,6 +253,9 @@ Rules:
 - A node with **3 or more incidents within 30 days** is a repeat offender: on
   entering REPAIR it goes to RETIRED, and it cannot go from REPAIR to BURN_IN.
   RETIRED is final.
+- Before **any** burn-in, including acceptance of a NEW node, the node is
+  fenced: the scheduler cannot place work on it. If it cannot be fenced, or a job
+  is still running on it, burn-in does not start. Only `activate` lifts the fence.
 - A side effect (drain, resume, power cycle, burn-in) that fails leaves the node
   in a state from which retrying works. The state never claims something
   happened that did not.
@@ -280,7 +283,10 @@ no authentication; it is a lab.
 When the health check is configured with the service URL it reports drain-level
 faults to the service instead of draining itself. If the service cannot be
 reached it drains directly (fail safe). If the service answers `held`, it does
-not drain.
+not drain. If the service answers anything else but Slurm still shows the node
+in service, it drains directly: the fault is being observed right now, so a
+service that has lost track of the node (for example after a manual
+`scontrol ... State=RESUME`) must not leave it taking work.
 
 ### 11.4 Mass-event guardrail
 

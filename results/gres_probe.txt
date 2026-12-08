@@ -1,4 +1,4 @@
-# slurm-wlm 25.11.2 on kernel 6.18.33.2-microsoft-standard-WSL2, 2026-12-08T18:31:26Z
+# slurm-wlm 25.11.2 on kernel 6.18.33.2-microsoft-standard-WSL2, 2026-12-08T19:06:37Z
 # /dev entries: /dev/dxg /dev/nvidiactl 
 === count_only :: NodeName=gpunode01 Name=gpu Count=1
 warning: Ignoring file-less GPU gpu:(null) from final GRES list
